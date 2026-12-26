@@ -7,6 +7,12 @@ test('mean', () => {
   assert.throws(() => mean([]), RangeError);
 });
 
+test('mean does not overflow on large finite values', () => {
+  assert.equal(mean([1e308, 1e308]), 1e308);
+  assert.equal(mean([-1e308, -1e308]), -1e308);
+  assert.equal(mean([Number.MAX_VALUE, Number.MAX_VALUE]), Number.MAX_VALUE);
+});
+
 test('percent', () => {
   assert.equal(percent(1, 4), 25);
 });
