@@ -10,3 +10,7 @@ test('mean', () => {
 test('percent', () => {
   assert.equal(percent(1, 4), 25);
 });
+
+test('percent of a zero total throws RangeError', () => {
+  assert.throws(() => percent(5, 0), RangeError);
+});

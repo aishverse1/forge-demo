@@ -12,3 +12,10 @@ test('divide', () => {
   assert.equal(divide(10, 4), 2.5);
   assert.equal(divide(-9, 3), -3);
 });
+
+test('divide by zero throws RangeError', () => {
+  assert.throws(() => divide(1, 0), RangeError);
+  assert.throws(() => divide(0, 0), RangeError);
+  assert.throws(() => divide(-3, -0), RangeError);
+  assert.throws(() => divide(1, -0), RangeError);
+});
